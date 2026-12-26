@@ -1,0 +1,42 @@
+[
+ {
+  "number": 1,
+  "claim": "During sales, customers wait up to twenty minutes.",
+  "line": 21
+ },
+ {
+  "number": 2,
+  "claim": "Support costs keep growing.",
+  "line": 8
+ },
+ {
+  "number": 3,
+  "claim": "The assistant never invents a refund rule.",
+  "line": 10
+ },
+ {
+  "number": 4,
+  "claim": "40 % of all chats ask where an order is. This number is measured.",
+  "line": 22
+ },
+ {
+  "number": 5,
+  "claim": "We get read-only access to the order system first.",
+  "line": 58
+ },
+ {
+  "number": 6,
+  "claim": "As a customer, I want to learn where my order is, so that agents stop answering these chats all day.",
+  "line": 23
+ },
+ {
+  "number": 7,
+  "claim": "A person approves every refund above 100 dollars.",
+  "line": 49
+ },
+ {
+  "number": 8,
+  "claim": "The delivery status in the order system comes from last night's carrier file.",
+  "line": 30
+ }
+]

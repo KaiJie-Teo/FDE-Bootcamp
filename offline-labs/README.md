@@ -18,12 +18,12 @@ git clone https://github.com/termidy/FDE-Bootcamp.git
 cd FDE-Bootcamp/offline-labs
 python3 -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install jupyterlab pandas
-cd lab_structured_output
+cd lab_first_run
 jupyter lab                                             # or open notebook.ipynb in VS Code
 ```
 
-Open **`notebook.ipynb`** and work through it top to bottom. Every cell already holds the code, with blanks marked `...`
-and a comment saying what goes in each one. Each task ends with a `check(...)` call that prints PASS with an explanation,
+Open **`notebook.ipynb`** and work through it top to bottom. `lab_first_run` has no blanks: you only run it.
+In all the others, every cell already holds the code, with blanks marked `...` and a comment saying what goes in each one. Each task ends with a `check(...)` call that prints PASS with an explanation,
 or FAIL with a hint. `START_HERE.md` in the lab folder has the details; `solution.ipynb` is the completed notebook if you
 get stuck.
 
@@ -32,12 +32,30 @@ there: keep a second copy of the repository for the labs, or download it from Gi
 
 Files a lab writes while it runs (`data/chats.json`, the sponsor report and so on) stay out of git.
 
+## Without installing anything: a free online notebook
+
+1. Open a free notebook service in your browser, for example [Google Colab](https://colab.research.google.com) (you need a
+   Google account), and choose File, Open notebook, GitHub. Enter `termidy/FDE-Bootcamp` and pick
+   `offline-labs/<lab>/notebook.ipynb`.
+2. Add a code cell at the very top, and run it first. It downloads the files that the lab needs. Put your lab's folder at
+   the end of the second line:
+
+   ```
+   !git clone -q --depth 1 https://github.com/termidy/FDE-Bootcamp.git
+   %cd FDE-Bootcamp/offline-labs/lab_first_run
+   ```
+
+3. Then run the notebook from top to bottom, as usual. Save your own copy (File, Save a copy in Drive): the online
+   workspace is temporary.
+
 ## The labs
 
 In course order. Each lab practises the code of one lecture; the last column names the course files it mirrors.
 
 | Lab | Lecture | Course files |
 | --- | --- | --- |
+| `lab_check_the_draft` | Claude Code Turns Our Notes into Two Documents | `checker.py` in the lab folder (plain Python, no simulator) |
+| `lab_first_run` | Foundations: Your First Run, One Question Asked Twice | `helpers.py` in the lab folder |
 | `lab_first_call` | First Call: the Adapter llm.py from Scratch, One Function for Every Call | `llm.py`, `try_ask.py` |
 | `lab_structured_output` | Structured Output: a Customer Message Becomes Intent JSON with a Schema | `intent.py`, `llm.py` |
 | `lab_ground_truth` | Exploring the Ground Truth: 40 Conversations the Support Team Labeled | `explore.py` |
