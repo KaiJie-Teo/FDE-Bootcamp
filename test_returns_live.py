@@ -2,7 +2,7 @@
 
 Writes ONE draft with a `TEST-` key into the real LL_RTN_REQ_STG (through LL_WRITER) and creates ONE real task in
 ServiceNow, reads both back, then runs the same calls again and checks that nothing new appears. It creates no
-`interaction` (it cannot be read back, D3). The rows stay: Ravi's team clears the `TEST-` rows (D4).
+`interaction` (it cannot be read back, D3). The rows stay: the engineering team clears the `TEST-` rows (D4).
 """
 import uuid
 

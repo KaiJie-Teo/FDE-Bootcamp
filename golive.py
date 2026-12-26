@@ -225,7 +225,7 @@ class FakeGoLiveStore:
 
 
 # ---- the numbers and the rollback lines ----------------------------------------------------------------------------
-# Plain data in, plain data out, no model call. The margins live in sim_assumptions.json (signed by Lena); the tests pin them.
+# Plain data in, plain data out, no model call. The margins live in sim_assumptions.json (signed by the sponsor); the tests pin them.
 
 ASSUMPTIONS = Path(__file__).parent / "sim_assumptions.json"
 RESOLVED_AS = ("resolved", "give_status", "start_return")

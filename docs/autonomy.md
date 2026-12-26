@@ -25,17 +25,17 @@ These are the most it may ever do; more freedom needs the numbers and a written 
 
 | Assumption | How we check | Owner | By |
 |---|---|---|---|
-| The carrier's nightly file is fresh enough for "where is my order". | Compare 50 morning answers with the carrier's website. | Marco Rossi | 16 Oct |
-| The policies in Confluence match what agents really use. | Compare Confluence with the agents' spreadsheets. | Marco Rossi | 16 Oct |
-| Customers accept a code by email before they see their order. | Drop-off at the code step in the pilot. | Lena Brandt | pilot week 2 |
+| The carrier's nightly file is fresh enough for "where is my order". | Compare 50 morning answers with the carrier's website. | Head of Support | 16 Oct |
+| The policies in Confluence match what agents really use. | Compare Confluence with the agents' spreadsheets. | Head of Support | 16 Oct |
+| Customers accept a code by email before they see their order. | Drop-off at the code step in the pilot. | Sponsor | pilot week 2 |
 
 ## Risks
 
 | Risk | Who worries | Control |
 |---|---|---|
 | A wrong refund | Finance and Returns Controller | Draft + approval by a person |
-| Personal data shown to the wrong person | Sofia Lindqvist, Data Protection Officer | Identity check in code |
-| A wrong delivery date said with confidence | Marco Rossi | A person checks a sample of chats |
+| Personal data shown to the wrong person | Data Protection Officer | Identity check in code |
+| A wrong delivery date said with confidence | Head of Support | A person checks a sample of chats |
 | A customer cannot reach a person | Customers | A way to a person is always open |
 
 ## Not in the pilot
@@ -43,4 +43,4 @@ These are the most it may ever do; more freedom needs the numbers and a written 
 Contract prices for company customers (need a check of the buyer's role), warranty repairs, draft replies for agents
 to send from ServiceNow.
 
-Signed: Lena Brandt (sponsor), Ravi Menon (systems), Marco Rossi (support).
+Signed: the sponsor, the director of engineering (systems), the head of support.

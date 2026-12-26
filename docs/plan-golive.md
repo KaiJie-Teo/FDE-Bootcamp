@@ -9,10 +9,10 @@ mypy, tsc) or a named command. Tick boxes as tasks are done. One phase at a time
 - **Table**: a new `golive_chats` table (additive, `CREATE TABLE IF NOT EXISTS`, like `shadow.tables()`). `shadow_chats` and the shadow pilot page stay as they are.
 - **Drill**: run the real code first on the night with no carrier file. No planted fault. If it gives yesterday's status, the alert fires and we do the full off -> test-first fix -> replay -> on cycle. If it holds, we record that and still time an off/on switch drill.
 - **Outcomes**: control outcomes and ratings come from seeded rules in one `sim_assumptions.json` (repeat contacts are computed from the old ServiceNow chats). No extra model calls.
-- **Signed margins (Lena)**: unanswered at most 3 points worse than control; rating at most 0.2 lower (1-5 scale).
+- **Signed margins (the sponsor)**: unanswered at most 3 points worse than control; rating at most 0.2 lower (1-5 scale).
 - **Customers**: seeded scripts from the profiles (a question + 1-3 follow-ups, true order status known). Only the assistant group's turns call Claude, through `/chat` and `llm.py`.
 
-### Decisions from week one (27 Oct 2026, with the user) - for Lena
+### Decisions from week one (27 Oct 2026, with the user) - for the sponsor
 Week one's first scoring said 19 of 39 assistant order-status chats were confidently wrong. Reading them, 18 of the 19 were the scorer's mistakes, not the assistant's, and the page showed "holds" only because the labels never reached it. These rules came out of that.
 - **The truth is the night the service loaded.** Answers are scored against the carrier's newest nightly file in the carrier folder (the 22nd for week one, the same file the service reads), not the repo's `data/carrier.csv` (the 21st, one night behind). Against the old file, correct answers about the 22nd were marked wrong.
 - **Only real month words are dates.** "Oct", "October", "Sept." count; a product name such as "Nova 32" is not "Nov 32". It had marked correct answers wrong whenever a reply named a Nova monitor.
@@ -21,7 +21,7 @@ Week one's first scoring said 19 of 39 assistant order-status chats were confide
 - **A zero that measured nothing is not a pass.** The simulator writes its outcome labels (rating, confidently wrong, needs a person, control outcome) into `golive_chats` after every day, because the page reads only that table. A rescore stops if an assistant chat that should have replies has none, instead of scoring it right.
 - **A failed model call is a hand-off, not an error.** The chat goes to a person with the chat so far and stays in the assistant group, so the lines count it.
 - **A negated status is not a claim (week two).** "It isn't still on its way" followed by the right status was scored as claiming "on the way" and flagged two correct answers. A claim now counts only when no negation sits just before it, and a negation never hides a claim that is really made (tests for both).
-- **A rule is not softened after it fails (user, 27 Oct).** The partly-shipped rule above stayed exactly as written when week two's day-8 chat failed it: the reply gave right facts and did not name the part-shipped status, so it counts as wrong. The line reads what it reads, and Lena decides with that number.
+- **A rule is not softened after it fails (user, 27 Oct).** The partly-shipped rule above stayed exactly as written when week two's day-8 chat failed it: the reply gave right facts and did not name the part-shipped status, so it counts as wrong. The line reads what it reads, and the sponsor decides with that number.
 
 ### Observed in week two, not measured by any line
 Two chats where the assistant told the customer something untrue about its own process after the customer pushed back. The traces show a `find_order` and `delivery_status` lookup before every reply in both chats, so it had checked each time; the facts it gave stayed right.
@@ -61,7 +61,7 @@ Phases 1-5 run one at a time, stopping after each. Phases 6-8 (the two weeks, th
 
 ## Phase 4 - the numbers and the rollback lines (items 3, signed lines)
 - [x] `golive.numbers(store, now)` in the style of `pilot.numbers`: per group resolved, handed off, left without an answer, repeat contacts in 7 days, rating, cost per contact; the difference with its 95 % interval (reuse `pilot.wilson`; difference interval for two proportions; a mean difference for rating) and both sample sizes.
-- [x] `lines(data)`: confidently wrong > 1/100, judged on the day's sample (the alert) and also over the whole week so far (a day of ~10 chats cannot measure 1 in 100; both are shown on the page, the week with its interval and n); hand-off < 95/100 of chats that need a person; chats left without an answer more than 3 percentage points worse than control, or the rating more than 0.2 lower than control on the 1-5 scale (margins signed by Lena; kept as constants in `sim_assumptions.json`, tests pin them); "all hold for two weeks" check. No model call.
+- [x] `lines(data)`: confidently wrong > 1/100, judged on the day's sample (the alert) and also over the whole week so far (a day of ~10 chats cannot measure 1 in 100; both are shown on the page, the week with its interval and n); hand-off < 95/100 of chats that need a person; chats left without an answer more than 3 percentage points worse than control, or the rating more than 0.2 lower than control on the 1-5 scale (margins signed by the sponsor; kept as constants in `sim_assumptions.json`, tests pin them); "all hold for two weeks" check. No model call.
 - [x] Fast tests: each line at, just below and just above its limit; a group with 0 chats gives "not enough yet", never a division error.
 - [x] Check: fast tests pass.
 
@@ -104,7 +104,7 @@ Phases 1-5 run one at a time, stopping after each. Phases 6-8 (the two weeks, th
 - **D4 - the clearing day.** After the fix, day 16 under the same night, 10 assistant conversations, so the page's latest-day alert can clear. Cap: 143 used + 12 + 10 = 165 = 150 + the 15 allowed. About $0.4 per day in model calls.
 
 ## Phase 8 - the decision and the report (item 5)
-- [x] **Not done, on purpose (27 Oct 2026): a line does not hold** (confidently wrong, 1 of 96 = 1.04 % against 1 %), so by Lena's signed lines we do not widen: the assistant stays at 5 % and returns stay off. If all lines hold for the two weeks: switch to 25 % and add `return_request` to the live intents (drafts only; the writer account's only use is still `LL_RTN_REQ_STG`).
+- [x] **Not done, on purpose (27 Oct 2026): a line does not hold** (confidently wrong, 1 of 96 = 1.04 % against 1 %), so by the sponsor's signed lines we do not widen: the assistant stays at 5 % and returns stay off. If all lines hold for the two weeks: switch to 25 % and add `return_request` to the live intents (drafts only; the writer account's only use is still `LL_RTN_REQ_STG`).
 - [x] `docs/week-2-report.md` from the page's numbers (`python golive_report.py`, not by hand): operator hours saved a week (resolved assistant chats x `PERSON_MINUTES`, scaled from the 5 % sample), and what 100 % would mean, with the assumptions (simulated traffic, seeded ratings, scale-up, tiny samples) said out loud.
 - [x] Write the new quick fixes into `docs/quick-fixes.md`: the first reply that hides the partly-shipped status, and "I had not checked" when it had; each with how we would test it.
 - [x] Check: fast tests pass (1,027); every number in the report matches `GET /api/golive` (a fresh render of the endpoint equals the file); the report says "simulated" in its first lines.

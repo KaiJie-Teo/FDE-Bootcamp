@@ -1,6 +1,6 @@
 # Build 3 - verified actions: returns, refund drafts, approvals and the hand-off case: spec
 
-Written from the template of `docs/spec.md`: a business voice that Marco Rossi confirms, an IT voice that Ravi Menon's
+Written from the template of `docs/spec.md`: a business voice that the head of support confirms, an IT voice that the engineering
 team reviews, links from every IT line and every test to the business line it serves, and the boundaries. The levels
 of autonomy come from `docs/autonomy.md`.
 
@@ -35,7 +35,7 @@ actions, and no conversation that needs a person stays with the assistant.
 
 Tests: the fast tests use fakes of Ledgerline, the holding table and ServiceNow and never call Claude. The 30
 borderline cases are a fast test of the rule. One live check, run on request, writes one draft with a test key into
-the real holding table and creates one real task, then reads them back. The case in `interaction` cannot be read back (D3), so the live check does not create one; the case is proved by the fake and by Ravi's team seeing it. The `TEST-` rows and tasks it leaves are cleared by Ravi's team (D4).
+the real holding table and creates one real task, then reads them back. The case in `interaction` cannot be read back (D3), so the live check does not create one; the case is proved by the fake and by the engineering team seeing it. The `TEST-` rows and tasks it leaves are cleared by the engineering team (D4).
 
 ## 3. Decisions of 2026-10-23
 
@@ -44,17 +44,17 @@ Made after Phase 1 of `docs/plan-3.md` looked at the real systems (`docs/live-sh
 | ID | Decision | Why |
 |---|---|---|
 | D1 | The product kind comes from a mapping of `SKU_CD` in code (IT15). A SKU not in the mapping is not decided: the customer goes to a person. | Ledgerline has `SKU_CD` and a free `ITEM_DESC`, but no kind column; a guess from the description could refund opened earbuds. |
-| D2 | `LL_RTN_REQ_STG` has these columns (listed once through `LL_WRITER` with a query that returns no rows, nothing inserted): `REQ_ID` NUMBER(10) not null, `ORD_NO` VARCHAR2(12) not null, `LN_NO` NUMBER(3) not null, `RFND_AMT` NUMBER(10,2) not null, `REQ_KEY` VARCHAR2(64) null, `STG_STAT_CD` CHAR(1) not null, `CRT_TS` TIMESTAMP(6) not null. The idempotency key (IT19) goes in `REQ_KEY` (a 64-character hash fits). There is no customer, currency or reason column: the draft is the order, the line and the amount; the task in ServiceNow carries the rest. | Ravi's team owns the table. What the unknowns turned out to be: D4. |
-| D3 | ServiceNow: `fde_tasks` creates `sc_task` rows with `short_description` and `u_draft` and can read them; it creates `interaction` rows with `short_description` and `u_conversation` but cannot read them. | Said by Ravi's team. Consequences: the task for a draft can be found again by `u_draft` (IT19 holds); a hand-off case cannot be looked up, so a re-sent hand-off can open a second case (one case per session is kept in code instead); the case cannot be read back in a test. |
-| D4 | Ravi's answers about the holding table (OQ-S3-3): `REQ_KEY` is unique, one draft per key. `REQ_ID` is made by Ledgerline: we never send it. A new draft has `STG_STAT_CD` = `W` (waiting). Only Ledgerline's own job sets `A` (approved) or `R` (rejected); our code never writes either, and never updates a draft. His team clears the `TEST-` rows left by the live check. | The unique key makes IT19 hold in the table itself: a second insert with the same key is a unique violation, and the code then reads the existing draft and returns it. No `UPDATE`, no status change from our side. |
-| D5 | The replay of the 40 conversations (G3) may run on the unconfirmed SKU mapping (D1) while OQ-S3-2 is open. The replay's note says the mapping is unconfirmed. | Said by the author on 2026-10-23. The mapping stays marked `UNCONFIRMED` in code until Marco answers. |
+| D2 | `LL_RTN_REQ_STG` has these columns (listed once through `LL_WRITER` with a query that returns no rows, nothing inserted): `REQ_ID` NUMBER(10) not null, `ORD_NO` VARCHAR2(12) not null, `LN_NO` NUMBER(3) not null, `RFND_AMT` NUMBER(10,2) not null, `REQ_KEY` VARCHAR2(64) null, `STG_STAT_CD` CHAR(1) not null, `CRT_TS` TIMESTAMP(6) not null. The idempotency key (IT19) goes in `REQ_KEY` (a 64-character hash fits). There is no customer, currency or reason column: the draft is the order, the line and the amount; the task in ServiceNow carries the rest. | The engineering team owns the table. What the unknowns turned out to be: D4. |
+| D3 | ServiceNow: `fde_tasks` creates `sc_task` rows with `short_description` and `u_draft` and can read them; it creates `interaction` rows with `short_description` and `u_conversation` but cannot read them. | Said by the engineering team. Consequences: the task for a draft can be found again by `u_draft` (IT19 holds); a hand-off case cannot be looked up, so a re-sent hand-off can open a second case (one case per session is kept in code instead); the case cannot be read back in a test. |
+| D4 | The director of engineering's answers about the holding table (OQ-S3-3): `REQ_KEY` is unique, one draft per key. `REQ_ID` is made by Ledgerline: we never send it. A new draft has `STG_STAT_CD` = `W` (waiting). Only Ledgerline's own job sets `A` (approved) or `R` (rejected); our code never writes either, and never updates a draft. The engineering team clears the `TEST-` rows left by the live check. | The unique key makes IT19 hold in the table itself: a second insert with the same key is a unique violation, and the code then reads the existing draft and returns it. No `UPDATE`, no status change from our side. |
+| D5 | The replay of the 40 conversations (G3) may run on the unconfirmed SKU mapping (D1) while OQ-S3-2 is open. The replay's note says the mapping is unconfirmed. | Said by the author on 2026-10-23. The mapping stays marked `UNCONFIRMED` in code until the head of support answers. |
 
 ## 4. Open questions
 
 | ID | Question | For |
 |---|---|---|
-| OQ-S3-1 | Who approves refunds in ServiceNow, and how fast? Until we know, the reply promises no time. | Marco Rossi |
-| OQ-S3-2 | What is the official kind of each SKU (earbuds, software, other)? The mapping in code (D1) is filled from his answer; until then it is marked unconfirmed, the replay may use it (D5), and an unknown SKU goes to a person. | Marco Rossi |
+| OQ-S3-1 | Who approves refunds in ServiceNow, and how fast? Until we know, the reply promises no time. | Head of Support |
+| OQ-S3-2 | What is the official kind of each SKU (earbuds, software, other)? The mapping in code (D1) is filled from the answer; until then it is marked unconfirmed, the replay may use it (D5), and an unknown SKU goes to a person. | Head of Support |
 
 ## 5. Boundaries
 

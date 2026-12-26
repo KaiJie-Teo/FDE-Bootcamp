@@ -52,27 +52,27 @@ def test_the_sample_is_unmarked_chats_with_an_agent_reply(client):
 
 
 def test_a_mark_is_stored_returned_and_leaves_the_sample(client, store):
-    r = client.post("/api/pilot/mark", json={"number": "INT1", "marker": " Lena ", "verdict": "wrong", "sounded_sure": True})
+    r = client.post("/api/pilot/mark", json={"number": "INT1", "marker": " sponsor ", "verdict": "wrong", "sounded_sure": True})
     assert r.status_code == 200
-    assert r.json()["marker"] == "Lena" and r.json()["verdict"] == "wrong" and r.json()["sounded_sure"] is True
-    assert [m["marker"] for m in store.marks("INT1")] == ["Lena"]
+    assert r.json()["marker"] == "sponsor" and r.json()["verdict"] == "wrong" and r.json()["sounded_sure"] is True
+    assert [m["marker"] for m in store.marks("INT1")] == ["sponsor"]
     assert {c["number"] for c in client.get("/api/pilot/sample").json()} == {"INT2"}
     assert client.get("/api/pilot").json()["checked"]["sample"] == 1
 
 
 def test_a_bad_mark_is_a_422_and_stores_nothing(client, store):
-    for body in ({"number": "INT1", "marker": "Lena", "verdict": "great"},
+    for body in ({"number": "INT1", "marker": "sponsor", "verdict": "great"},
                  {"number": "INT1", "marker": "  ", "verdict": "same"},
-                 {"number": "INT1", "marker": "Lena", "verdict": "same", "sounded_sure": True},
-                 {"number": "NOPE", "marker": "Lena", "verdict": "same"}):
+                 {"number": "INT1", "marker": "sponsor", "verdict": "same", "sounded_sure": True},
+                 {"number": "NOPE", "marker": "sponsor", "verdict": "same"}):
         assert client.post("/api/pilot/mark", json=body).status_code == 422
     assert store.marks() == []
 
 
 def test_no_email_in_any_payload(client):
-    client.post("/api/pilot/mark", json={"number": "INT2", "marker": "Marco", "verdict": "same"})
+    client.post("/api/pilot/mark", json={"number": "INT2", "marker": "support", "verdict": "same"})
     payloads = [client.get("/api/pilot").text, client.get("/api/pilot/sample").text,
-                client.post("/api/pilot/mark", json={"number": "INT1", "marker": "Lena", "verdict": "better"}).text]
+                client.post("/api/pilot/mark", json={"number": "INT1", "marker": "sponsor", "verdict": "better"}).text]
     for text in payloads:
         assert EMAIL not in text and not re.search(r"\S+@\S+\.\w+", text) and "opened_for" not in text
 

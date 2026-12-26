@@ -2,7 +2,7 @@
 
 FDE notes, week 1. No customer names, addresses or order numbers copied.
 
-## Mon 5 Oct 2026 - call with Lena Brandt (Chief Digital Officer, sponsor)
+## Mon 5 Oct 2026 - call with the sponsor (Chief Digital Officer)
 
 - Opening line: "We want a chatbot, like everyone else."
 - Asked: "What should be different in three months?"
@@ -12,14 +12,14 @@ FDE notes, week 1. No customer names, addresses or order numbers copied.
 - Wants short updates with numbers and clear choices, not tech detail.
 - Not in the agents' session (they talk more openly without managers).
 
-## Tue 6 Oct 2026 - session with Marco Rossi (Head of Customer Support) + 2 agents
+## Tue 6 Oct 2026 - session with the Head of Customer Support + 2 agents
 
 Goal: how the team answers "where is my order" and "how do I return this" today.
 90 min: 30 talk, 60 shadowing. Read before: return policies in Confluence, help pages, a few old chats.
 
-Marco:
+Head of Customer Support:
 - "During sales, customers wait up to twenty minutes."
-- "About four in ten chats are where is my order." His number - count from a ServiceNow sample ?
+- "About four in ten chats are where is my order." Not measured - count from a ServiceNow sample ?
 - "My team should stop answering where-is-my-order chats all day."
 - Wants fewer repeat questions. Same answer for the same case. No new screen - the team works in ServiceNow.
 - Fears a bot that makes angry customers angrier, and agents cleaning up after wrong answers.
@@ -46,22 +46,22 @@ Read 20 real chats with the agents:
 - Some customers simply want a person.
 
 Open:
-- Refund threshold: above which amount must a person approve a refund? Asked Marco - he does not know the number. Set by the Finance and Returns Controller, not met yet. Nobody answered ?
+- Refund threshold: above which amount must a person approve a refund? Asked the head of support, who does not know the number. Set by the Finance and Returns Controller, not met yet. Nobody answered ?
 
-Same day: summary sent to Marco for corrections.
+Same day: summary sent to the head of support for corrections.
 
 ## Wed 7 Oct 2026 - short notes
 
-Ravi Menon (Director of E-commerce Engineering, owns the systems):
+Director of E-commerce Engineering (owns the systems):
 - Ledgerline is an old Oracle system, no API. Has its own owner, the database administrator.
-- Fears: our code slowing the ERP in the middle of a sale. An account with more rights than it needs. Code nobody on his team understands.
-- -> read-only access first. List exactly what we read and write. Code review by his team.
+- Fears: our code slowing the ERP in the middle of a sale. An account with more rights than it needs. Code nobody on the engineering team understands.
+- -> read-only access first. List exactly what we read and write. Code review by the engineering team.
 - Access requests can take weeks - start them this week.
 
-Hannah Weber (Head of DemoStore Business Sales):
+Head of DemoStore Business Sales:
 - Wants company customers served faster.
 - Contract price only to a customer with the right to see it. Roles: a buyer places orders, a manager approves them.
 - Prices come from Atlas, the store platform.
 - Hard no: one company's private terms shown to another company.
 
-Still to meet this week: Finance and Returns Controller, Sofia Lindqvist (Data Protection Officer).
+Still to meet this week: Finance and Returns Controller, the Data Protection Officer.

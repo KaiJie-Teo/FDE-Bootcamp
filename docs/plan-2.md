@@ -97,7 +97,7 @@ Found in Phase 1: files are `upload/carrier-YYYY-MM-DD.csv`, cp1252, and the col
 - [x] A failed check stops the load: nothing is written, the watermark stays, the exit code is not zero and the message
       names the check. The store keeps the last good data.
 - [x] A command line entry (`python pipeline.py`) for the hourly run. The scheduler itself (cron line in the README) is
-      Ravi's team's to install; we do not install one.
+      the engineering team's to install; we do not install one.
 - [x] Fast tests with the fakes: a normal run fills the store; a second run with nothing new changes nothing; the same
       run twice leaves the store identical (B11); a failed check leaves the store and the watermark as they were; a crash
       in the middle of the upserts leaves no half load.
@@ -138,7 +138,7 @@ or the file's own time) - decide before this phase. Parcels: `LL_SHPMT` has dupl
       After the review fix (a delivered parcel's news is final, so the 30-hour rule skips it; 104 fast tests passed),
       two replays on 2026-10-23: 37 of 40 (misses C16, C17, C26) and 38 of 40 (misses C16, C26); needed a person but
       stayed: 0 in both. Both meet G2. The score varies between runs. C16 missed in both: Ledgerline says `part shipped`
-      while both parcels are delivered (question for Ravi in `docs/quick-fixes.md`).
+      while both parcels are delivered (question for the director of engineering in `docs/quick-fixes.md`).
 
 ## Decisions to confirm
 1. Fast tests for the store use a `FakeStore` (a dict), and the upsert itself is proved by the live check on the real

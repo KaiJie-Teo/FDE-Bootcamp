@@ -87,11 +87,11 @@ def store_with(*numbers, replied=True):
 
 def test_a_person_has_one_mark_per_chat_and_marking_again_moves_the_time():
     store = store_with("INT001")
-    store.mark("INT001", "Lena", "same", now=T0)
-    store.mark("INT001", "Lena", "worse", now=T0 + timedelta(hours=1))
-    store.mark("INT001", "Marco", "better", now=T0 + timedelta(hours=2))
+    store.mark("INT001", "sponsor", "same", now=T0)
+    store.mark("INT001", "sponsor", "worse", now=T0 + timedelta(hours=1))
+    store.mark("INT001", "support", "better", now=T0 + timedelta(hours=2))
     marks = store.marks("INT001")
-    assert [(m["marker"], m["verdict"]) for m in marks] == [("Lena", "worse"), ("Marco", "better")]
+    assert [(m["marker"], m["verdict"]) for m in marks] == [("sponsor", "worse"), ("support", "better")]
     assert marks[0]["marked_at"] == T0 + timedelta(hours=1)
     assert store.marks("INT002") == [] and len(store.marks()) == 2
 
@@ -100,36 +100,36 @@ def test_sounded_sure_goes_only_with_wrong():
     store = store_with("INT001")
     for verdict in ("same", "better", "worse"):
         with pytest.raises(ValueError, match="sounded_sure"):
-            store.mark("INT001", "Lena", verdict, sounded_sure=True)
-    store.mark("INT001", "Lena", "wrong", sounded_sure=True)
+            store.mark("INT001", "sponsor", verdict, sounded_sure=True)
+    store.mark("INT001", "sponsor", "wrong", sounded_sure=True)
     assert store.marks("INT001")[0]["sounded_sure"] is True
-    store.mark("INT001", "Lena", "wrong")  # re-marked without the tick: the tick goes
+    store.mark("INT001", "sponsor", "wrong")  # re-marked without the tick: the tick goes
     assert store.marks("INT001")[0]["sounded_sure"] is False
 
 
 def test_rejected_marks_store_nothing():
     store = store_with("INT001")
     with pytest.raises(ValueError, match="no chat"):
-        store.mark("INT999", "Lena", "same")
+        store.mark("INT999", "sponsor", "same")
     for name in ("", "   ", None):
         with pytest.raises(ValueError, match="name"):
             store.mark("INT001", name, "same")
     with pytest.raises(ValueError, match="verdict"):
-        store.mark("INT001", "Lena", "great")
+        store.mark("INT001", "sponsor", "great")
     assert store.marks() == []
 
 
 def test_the_name_is_stored_without_surrounding_spaces():
     store = store_with("INT001")
-    store.mark("INT001", "  Lena ", "same")
-    store.mark("INT001", "Lena", "better")
-    assert [(m["marker"], m["verdict"]) for m in store.marks()] == [("Lena", "better")]
+    store.mark("INT001", "  sponsor ", "same")
+    store.mark("INT001", "sponsor", "better")
+    assert [(m["marker"], m["verdict"]) for m in store.marks()] == [("sponsor", "better")]
 
 
 def test_sample_leaves_out_chats_without_an_agent_reply_and_marked_ones():
     store = store_with("INT001", "INT002", "INT003")
     store.save(chat("INT004", minutes=9))  # no agent reply yet
-    store.mark("INT002", "Lena", "same")
+    store.mark("INT002", "sponsor", "same")
     numbers = {r["number"] for r in store.sample(10, T0.date())}
     assert numbers == {"INT001", "INT003"}
     assert len(store.sample(1, T0.date())) == 1

@@ -1,9 +1,9 @@
 # Brief: the pilot dashboard - shadow mode against the baseline
 
-Day 10. Shadow mode answers every new live chat, and nobody sees the answers. Lena Brandt, our sponsor, and Marco Rossi,
+Day 10. Shadow mode answers every new live chat, and nobody sees the answers. Our sponsor, the Chief Digital Officer, and
 the Head of Customer Support, now ask the question the pilot exists for: would the assistant have helped, and what would
 it cost? They will not read a database. They need a page they can open any day, with the same numbers every time, and a
-way for Marco's team to say which answers were right.
+way for the support team to say which answers were right.
 
 ## What to build
 
@@ -20,11 +20,11 @@ way for Marco's team to say which answers were right.
      charges 99 cents per resolution. The success criterion from discovery: at least half of the "where is my order" chats
      solved without a person.
 2. **A check by a person**: a short list of shadow chats, picked at random, with the customer's message, the assistant's
-   answer and the agent's reply side by side. Marco's team marks each one: same as the agent, better, worse, or wrong
+   answer and the agent's reply side by side. The support team marks each one: same as the agent, better, worse, or wrong
    (and, if wrong, whether it sounded sure). The marks are stored in our database with who marked and when.
 3. **The page**: a second page of our widget app, for the team, at its own address. It shows the numbers of point 1 as
    plain tables, the checked sample with its marks, and the side-by-side list. It only reads, except for the marks.
-4. **The words for Lena**: under the numbers, three plain sentences the page builds from them (where we are against the
+4. **The words for the sponsor**: under the numbers, three plain sentences the page builds from them (where we are against the
    criterion, what it costs against a person, how sure we are given the sample size). No model writes them.
 
 ## Limits

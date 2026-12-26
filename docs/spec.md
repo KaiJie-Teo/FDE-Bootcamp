@@ -1,7 +1,7 @@
 # Build 1 - the assistant prototype: spec
 
 The document the coding agent builds from. Two voices: the business voice (who needs what, and why) is confirmed by
-Marco Rossi, Head of Customer Support; the IT voice (how we build it) is reviewed by Ravi Menon's team. Every IT line
+the Head of Customer Support; the IT voice (how we build it) is reviewed by the engineering team. Every IT line
 names the business line it serves, and every test names its line too. When a decision changes, this file changes first.
 
 ## 1. Business voice

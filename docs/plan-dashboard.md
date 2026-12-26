@@ -4,7 +4,7 @@ Build from `docs/brief-dashboard.md`. Work one phase at a time, tick the boxes, 
 
 ## Context
 
-Shadow mode answers every new live chat into `shadow_chats` and nobody sees it. Lena and Marco need a page with fixed numbers
+Shadow mode answers every new live chat into `shadow_chats` and nobody sees it. The sponsor and the head of support need a page with fixed numbers
 and a way to mark answers. Reading the code showed four things the brief only hints at:
 
 1. `shadow.py:237` stores `"intent": None` for every row. The worker calls `answer()` directly and never runs `classify()` or the
@@ -55,7 +55,7 @@ and a way to mark answers. Reading the code showed four things the brief only hi
 - [x] Tests: **every breakdown sums to the same total** (days, markets, actions, intents); a market of None is its own row; an empty store gives zeros and no division error; a row without tokens is unpriced, not free; the numbers are identical on two calls.
 **Check:** fast tests, ruff, mypy. **Stop.**
 
-## Phase 5 - the words for Lena (offline)
+## Phase 5 - the words for the sponsor (offline)
 - [x] `sentences(numbers) -> list[str]`, three fixed templates: (1) where we are against the criterion, with the base and the line "an estimate: no customer reacted in shadow mode"; (2) cost per resolved chat against $7 / $0.99; (3) how sure, from the Wilson interval and the checked sample. Plain wording when the base is 0 ("not enough yet", never a percentage of nothing).
 - [x] Tests: exact strings for a small fixed case, the empty case, and a case where the sample is too small to say.
 **Check:** fast tests, ruff, mypy. **Stop.**
@@ -80,7 +80,7 @@ and a way to mark answers. Reading the code showed four things the brief only hi
 **Check:** `python -m pytest -q -m "not live"`, ruff, mypy, `npx tsc -b`; pre-commit is not skipped. **Stop.**
 
 ## Phase 9 - "resolved" needs a date (offline)
-Found when reading the 26 "where is my order" rows before showing Lena: 16 gave a status and a date, 10 gave a status, said they had no date and offered a person, and the page counted all 26 as resolved. Six chats have been marked on the page (2 worse, 2 same, 2 better, by one person); one of them, IMS0231469 (better), is among the 26.
+Found when reading the 26 "where is my order" rows before showing the sponsor: 16 gave a status and a date, 10 gave a status, said they had no date and offered a person, and the page counted all 26 as resolved. Six chats have been marked on the page (2 worse, 2 same, 2 better, by one person); one of them, IMS0231469 (better), is among the 26.
 - [x] Tests first (`test_agent.py`, `test_shadow.py`, `test_pilot.py`): the flag follows the tool result (`offer_person` from `find_order` / `delivery_status`), never the reply text; a failed lookup is not flagged; the row records `no_date`; a dateless answer is not resolved, in the totals, the criterion and the action breakdown; old rows are counted and named.
 - [x] `agent.Result.no_date`, set when a status tool result carries `offer_person` (the code already drops the date there). `action` stays `give_status`, so the replay scoring does not change.
 - [x] `shadow_answer` stores `no_date` in `would_have` (no table change); `pilot.is_resolved` is false when it is true; `criterion.date_unrecorded` counts status answers stored before, and the first sentence says how many are counted as resolved.
