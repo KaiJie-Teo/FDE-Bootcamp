@@ -4764,7 +4764,7 @@ def _labels_loaded(chats: Any) -> Tuple[bool, str, str]:
     if not keys <= set(chats[0]):
         return _fail("A conversation should carry the message and its labels.")
     return _ok("{} conversations. Each holds what the customer sent (market, message) and the "
-               "labels from Marco's team (intent, needs_human, action, level).".format(len(chats)))
+               "the support team's labels (intent, needs_human, action, level).".format(len(chats)))
 
 
 @task("labels_counted", "Count the intents, levels and people", "ground_truth", ["intents", "levels", "people"])
@@ -5924,15 +5924,15 @@ def _wider_rule(before: Any, after: Any) -> Tuple[bool, str, str]:
                    caught_after, needed, caught_before, extra))
 
 
-@task("held_out_report", "The number for Lena, from the held-out twenty", "missed_handoffs", ["for_lena"])
-def _held_out_report(for_lena: Any) -> Tuple[bool, str, str]:
-    if (for_lena or {}).get("chats") != len(_data("held_out.json")):
+@task("held_out_report", "The number for the sponsor, from the held-out twenty", "missed_handoffs", ["for_sponsor"])
+def _held_out_report(for_sponsor: Any) -> Tuple[bool, str, str]:
+    if (for_sponsor or {}).get("chats") != len(_data("held_out.json")):
         return _fail("The report should come from the twenty held-out chats.")
-    runs = for_lena["runs"]
+    runs = for_sponsor["runs"]
     return _ok("From twenty chats nobody tuned on: right actions {} of 20, handoffs {} of {} needed, {} "
-               "confident wrong. That is the slide for Lena - and it says the set is small.".format(
+               "confident wrong. That is the slide for the sponsor - and it says the set is small.".format(
                    ", ".join(str(r["right"]) for r in runs), ", ".join(str(r["both"]) for r in runs),
-                   for_lena["needed"], for_lena["confident"]))
+                   for_sponsor["needed"], for_sponsor["confident"]))
 
 
 # -- Simulated Customers -----------------------------------------------------
@@ -6649,7 +6649,7 @@ def _order_criterion(pilot: Any) -> Tuple[bool, str, str]:
             pilot.get("orders"), pilot.get("orders_resolved")),
             "The first intent: (array_agg(... ORDER BY id))[1]; then intent = 'order_status'.")
     return _ok("5 of 18 \"where is my order\" chats resolved, against a target of at least half. Bad news - and it "
-               "goes to Lena this week.")
+               "goes to the sponsor this week.")
 
 
 @task("weekly_update", "The weekly update, from the same numbers", "sponsor_report", ["report"])
