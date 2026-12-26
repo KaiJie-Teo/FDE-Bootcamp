@@ -1,6 +1,6 @@
 # Weekly update: DemoStore assistant pilot
 
-Where we are: shadow mode, {chats} simulated chats. No customer saw a reply.
+Where we are: sandbox, {chats} simulated chats. No real customers.
 
 Numbers against the baseline:
 - Resolved: {resolved} of {chats}. To a person: {handed}.
@@ -10,8 +10,9 @@ Numbers against the baseline:
 - Time back for the team: {minutes_back} minutes.
 
 Risk: order chats are far below target. Most went to a person:
-late or lost parcels, angry customers. Owner: us, with Marco.
+late or lost parcels, angry customers.
+Owner: us, with the head of support.
 
-Decision: Lena, please choose by next Friday. One: we fix late and
+Decision: please choose by next Friday. One: we fix late and
 lost parcels, and run these chats again. Two: we keep the plan, and
 take this risk to the go-live meeting.

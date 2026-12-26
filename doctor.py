@@ -134,7 +134,7 @@ def key(s, call):
         say(OK, "one call to Claude", f"answered, {reply.usage.input_tokens} + {reply.usage.output_tokens} tokens")
     except Exception as e:  # noqa: BLE001
         say(BAD, "one call to Claude", f"{type(e).__name__}: {str(e)[:120]}")
-    print("[ note ] Set a monthly spend limit for this key in the Claude Console (Settings, Limits) before the labs.")
+    print("[ note ] Set a monthly spend limit in the Claude Console (Spend limits page) before the labs.")
 
 
 if __name__ == "__main__":

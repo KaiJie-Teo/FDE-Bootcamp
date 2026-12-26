@@ -6,6 +6,14 @@ them; the deploy role may run only steps 2 and 3 (it can terminate the tagged se
     export AWS_REGION=us-east-1
     ACCOUNT="$(aws sts get-caller-identity --query Account --output text)"
 
+## Before you start: save the shadow report
+
+    gh workflow run deploy --ref main -f report=true --repo termidy/FDE-Bootcamp
+
+Do this before step 0: the report is a run of the `deploy` workflow, and GitHub refuses to start a workflow that is disabled.
+Wait until the run is finished, open it, and copy the `deploy` job's output (the 20 newest chats) into a file outside git.
+Removes nothing.
+
 ## 0. Stop new deploys first
 
     gh workflow disable deploy --repo termidy/FDE-Bootcamp
@@ -13,12 +21,13 @@ them; the deploy role may run only steps 2 and 3 (it can terminate the tagged se
 Removes nothing. Every merge to `main` runs the deploy, and with the role still in place it would start a new server (or
 start this one again). Do this before step 2 and enable it again (`gh workflow enable deploy`) only if you want the server back.
 
-## 1. Save the shadow report (the restore point of step 2)
+## 1. Check that the shadow report is saved
 
-    gh workflow run deploy --ref main -f report=true --repo termidy/FDE-Bootcamp
+Open your file and look for the chats in it. Removes nothing. If it is missing, enable the workflow again
+(`gh workflow enable deploy --repo termidy/FDE-Bootcamp`), save the report as above, and repeat step 0. Merge nothing in between.
 
-Open the run, copy the `deploy` job's output (the 20 newest chats) into a file outside git. Removes nothing. The report shows
-only 20 rows: older shadow rows exist only in the server's PostgreSQL and are lost with step 2.
+The report is a record to read, not a backup: nothing can be restored from it. It shows only 20 rows. Older shadow rows exist
+only in the server's PostgreSQL and are lost with step 2.
 
 ## 2. Terminate the server (the deploy role may)
 

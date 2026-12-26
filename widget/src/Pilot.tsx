@@ -201,7 +201,7 @@ export default function Pilot() {
           <tr><th>Per chat</th><td>{money(k.per_chat)} (of {k.priced} priced)</td></tr>
           <tr>
             <th>Per resolved chat</th>
-            <td>{money(k.per_resolved_chat)} (of {k.priced_resolved} priced and resolved)</td>
+            <td>{money(k.per_resolved_chat)} ({money(k.total)} / {k.priced_resolved} resolved)</td>
           </tr>
           <tr><th>Unpriced (no stored tokens)</th><td>{k.unpriced} of {data.total}</td></tr>
           <tr>

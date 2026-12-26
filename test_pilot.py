@@ -66,7 +66,8 @@ def test_a_row_without_tokens_is_unpriced_not_free():
     one = (1000 * 2.0 + 100 * 10.0) / 1_000_000
     assert cost["total"] == pytest.approx(5 * one)
     assert cost["per_chat"] == pytest.approx(one)
-    assert cost["priced_resolved"] == 2 and cost["per_resolved_chat"] == pytest.approx(one)
+    assert cost["priced_resolved"] == 2
+    assert cost["per_resolved_chat"] == pytest.approx(5 * one / 2)  # all five are paid for, two helped
     assert cost["input_tokens"] == 5000 and cost["output_tokens"] == 500
 
 
@@ -116,8 +117,8 @@ def test_sentences_for_a_small_fixed_case():
     assert pilot.sentences(pilot.numbers(store, NOW)) == [
         ("Where we are: the assistant would have resolved 1 of 2 \"where is my order\" chats (50%), against the aim of 50%. "
         "1 chats without an intent are not in this count. This is an estimate: no customer reacted in shadow mode."),
-        ("Cost: a chat the assistant would have resolved costs $0.0030 in model calls (from 2 priced), against $7.00 and 4 "
-        "minutes for a person and $0.99 for the ready-made product."),
+        ("Cost: a chat the assistant would have resolved costs $0.0045 in model calls (all 3 priced chats, "
+        "divided by the 2 resolved), against $7.00 and 4 minutes for a person and $0.99 for the ready-made product."),
         ("How sure: only 1 chats checked so far, too few to give a range (20 are needed); 1 of them were marked the same "
         "as the agent or better.")]
 
