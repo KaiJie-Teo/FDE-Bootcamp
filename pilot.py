@@ -78,6 +78,8 @@ def checked(marks):
 
 
 def costs(chats):
+    """What the priced chats cost. `per_resolved_chat` is the cost of all of them, divided only by the resolved ones:
+    the chats that did not help are paid for too."""
     priced = [(c, chat_cost(c)) for c in chats]
     priced = [(c, p) for c, p in priced if p is not None]
     resolved = [p for c, p in priced if is_resolved(c)]
@@ -86,7 +88,7 @@ def costs(chats):
             "input_tokens": sum(c["input_tokens"] for c, _ in priced),
             "output_tokens": sum(c["output_tokens"] for c, _ in priced),
             "total": total, "per_chat": rate(total, len(priced)),
-            "priced_resolved": len(resolved), "per_resolved_chat": rate(sum(resolved), len(resolved))}
+            "priced_resolved": len(resolved), "per_resolved_chat": rate(total, len(resolved))}
 
 
 def numbers(store, now):
@@ -163,8 +165,9 @@ def _cost(data):
         return ("Cost: not enough yet - no resolved chat has a price, so there is nothing to set against "
                 f"{dollars(b['person_cost'])} for a person.")
     text = (f"Cost: a chat the assistant would have resolved costs {dollars(c['per_resolved_chat'])} in model calls "
-            f"(from {c['priced_resolved']} priced), against {dollars(b['person_cost'])} and {b['person_minutes']} minutes "
-            f"for a person and {dollars(b['product_cost'])} for the ready-made product.")
+            f"(all {c['priced']} priced chats, divided by the {c['priced_resolved']} resolved), against "
+            f"{dollars(b['person_cost'])} and {b['person_minutes']} minutes for a person "
+            f"and {dollars(b['product_cost'])} for the ready-made product.")
     if c["unpriced"]:
         text += f" {c['unpriced']} chats have no stored tokens and are not priced."
     return text
