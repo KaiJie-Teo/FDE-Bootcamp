@@ -34,7 +34,7 @@ port 8000 in every `curl` below; the `dc` commands need the compose and do not w
 **What was checked, and what was not.** On 27 Oct 2026 the commands were run one by one from a laptop with the chat service on
 port 8000. Worked: everything in entry 1 (the first check, the switch off and on, the read-back), the status-code check in entry 6
 and `gh run list --limit 10` in entry 7. Every other command is marked **Not checked yet** in its entry: it needs Docker
-(the session that checked could not use it), or it writes, restarts or deploys. Each is to be run on the server with Ravi Menon's team at the handover
+(the session that checked could not use it), or it writes, restarts or deploys. Each is to be run on the server with the engineering team at the handover
 meeting; whoever runs one corrects the entry.
 
 **Two workflows are switched off.** `gh workflow list --all --repo termidy/FDE-Bootcamp` showed `deploy` and `nightly` as
@@ -99,7 +99,7 @@ shows `"on": false`; on the page the row "Assistant" shows OFF, with the note "T
 red banner stays until a day with chats comes in clean, which is expected.
 
 **Not checked yet.** The page itself: that the row "Assistant" shows OFF with the note "The assistant is now off (the service
-answered in N s)", and the "Switch the assistant on" button. Only the `curl` calls were run. To run on the server with Ravi Menon's
+answered in N s)", and the "Switch the assistant on" button. Only the `curl` calls were run. To run on the server with the engineering
 team at the handover meeting.
 
 **Who next.** Tell the Head of Customer Support (chats now go to the live queue in ServiceNow). The fix is the Director of
@@ -140,7 +140,7 @@ above now shows a time from the last minutes.
 
 **Not checked yet.** Every `dc run --rm -T jobs python …` command in this entry: the two first checks (the carrier's file names and
 `watermark()`) and `pipeline.py` (a write: it loads the order store). The messages the entry quotes are tested against the code, not
-against a real run. To run on the server with Ravi Menon's team at the handover meeting.
+against a real run. To run on the server with the engineering team at the handover meeting.
 
 **Who next.** The Director of E-commerce Engineering (carrier feed); the database administrator (Ledgerline unreachable or
 changed).
@@ -171,7 +171,7 @@ rebuilds the index, or run it now:
 exits `0`.
 
 **Not checked yet.** `policy_index.py --check` (read-only) and `policy_index.py` (a write: it replaces the index), both through `dc run
---rm -T jobs`. To run on the server with Ravi Menon's team at the handover meeting.
+--rm -T jobs`. To run on the server with the engineering team at the handover meeting.
 
 **Who next.** The Head of Customer Support (the return rules); the Finance and Returns Controller when the change touches
 refunds.
@@ -198,7 +198,7 @@ E-commerce Engineering.
 and pages agree`, and exits `0`.
 
 **Not checked yet.** `dc run --rm -T jobs python policy_index.py`, the first check, which is also a write (it replaces the index
-when it succeeds). To run on the server with Ravi Menon's team at the handover meeting.
+when it succeeds). To run on the server with the engineering team at the handover meeting.
 
 **Who next.** The page owner (Head of Customer Support's team); the Director of E-commerce Engineering for Confluence or the
 database.
@@ -210,8 +210,8 @@ database.
 **First, is `deploy` on?** The redeploy below needs it, and on 27 Oct 2026 it was `disabled_manually`. Check with
 `gh workflow list --all --repo termidy/FDE-Bootcamp`. To enable it: `gh workflow enable deploy --repo termidy/FDE-Bootcamp`, but
 the account owner decides, with the Director of E-commerce Engineering, and only when the server is meant to be running (see
-"Two workflows are switched off" in "Before you start"). Not checked yet: the enable command. To run on the server with Ravi
-Menon's team at the handover meeting.
+"Two workflows are switched off" in "Before you start"). Not checked yet: the enable command. To run on the server with the
+engineering team at the handover meeting.
 
 **What it means.** Something on the assistant's path raised (for example a model call that is refused, out of credit or timed out). The
 chat is handed to a person with everything said so far and the customer is told so; this is a log line, not a banner. The page's
@@ -237,7 +237,7 @@ history (sessions live in memory, `docs/quick-fixes.md`).
 **Not checked yet.** The redeploy step (and whether it recreates the container after only the key changed) was not run: we cannot run a
 deploy here. The on-call engineer in E-commerce Engineering checks it on the first real redeploy during the two weeks we are still
 backup, and corrects this entry. Also not run: both `dc logs … | grep` first checks, `echo $SHA` (it needs the server's
-`.deploy.env`) and the `dc logs --since 10m` count. To run on the server with Ravi Menon's team at the handover meeting.
+`.deploy.env`) and the `dc logs --since 10m` count. To run on the server with the engineering team at the handover meeting.
 
 **How to see it worked.** After ten minutes with the assistant on:
 
@@ -255,8 +255,8 @@ while `deploy` is disabled, `--workflow deploy` is refused).
 **First, is `deploy` on?** Only the rollback at the end of the `chat` part needs it, and on 27 Oct 2026 it was `disabled_manually`.
 To enable it: `gh workflow enable deploy --repo termidy/FDE-Bootcamp`, decided by the account owner with the Director of
 E-commerce Engineering (see "Two workflows are switched off" in "Before you start"). If the server is the thing that is gone, a
-rollback is not a rollback: it would start a new server. Not checked yet: the enable command. To run on the server with Ravi
-Menon's team at the handover meeting.
+rollback is not a rollback: it would start a new server. Not checked yet: the enable command. To run on the server with the
+engineering team at the handover meeting.
 
 **First check, for both.**
 
@@ -295,7 +295,7 @@ After a restart `dc ps` shows `shadow running healthy` within two minutes and th
 
 **Not checked yet.** `dc ps`, `dc logs`, both `dc restart` commands (restarts), and the two rollback commands (`gh run list --workflow
 deploy --limit 5 --json …`, then `gh workflow run deploy …`, a deploy). Only the status-code `curl` was run, against the chat service
-on port 8000, and it printed `200`. To run on the server with Ravi Menon's team at the handover meeting.
+on port 8000, and it printed `200`. To run on the server with the engineering team at the handover meeting.
 
 **Who next.** The Director of E-commerce Engineering. The Head of Customer Support only needs to hear about `chat`.
 
@@ -308,8 +308,8 @@ means nothing while it is off, not that the model and the pages are fine. Check 
 `gh workflow list --all --repo termidy/FDE-Bootcamp`. To enable: `gh workflow enable nightly --repo termidy/FDE-Bootcamp` and
 `gh workflow enable deploy --repo termidy/FDE-Bootcamp`. Who decides: for `nightly`, the Director of E-commerce Engineering (it spends
 the Anthropic key every night); for `deploy`, the account owner with the Director, only when the server is meant to be running (see
-"Two workflows are switched off" in "Before you start"). Not checked yet: the two enable commands. To run on the server with Ravi
-Menon's team at the handover meeting.
+"Two workflows are switched off" in "Before you start"). Not checked yet: the two enable commands. To run on the server with the
+engineering team at the handover meeting.
 
 **What it means.** Three different things, and the first line of the run says which.
 - `checks` on a pull request: a change with a red check must not be merged; `main` is untouched and customers feel nothing.
@@ -347,7 +347,7 @@ is refused ("could not find any workflows named nightly"); the file name still f
 the `nightly` commands `python replay.py --gate`, `python policy_index.py --check` and `gh run list --workflow nightly --limit 5`
 (the replay spends about 0.40 USD and needs DemoStore's systems and the key), the `eval / replay` summary page, and a `deploy`
 log ending in `check ok`. Worked: `gh run list --limit 10 --repo termidy/FDE-Bootcamp` and, with the file name, `gh run list
---workflow deploy.yml --limit 1` and `--workflow nightly.yml --limit 1`. To run on the server with Ravi Menon's team at the handover
+--workflow deploy.yml --limit 1` and `--workflow nightly.yml --limit 1`. To run on the server with the engineering team at the handover
 meeting.
 
 **Who next.** The Director of E-commerce Engineering's team (the change); the Head of Customer Support when the cause is a policy
@@ -386,7 +386,7 @@ and a "no" goes into this table.
 | Who changes the prompts? (`agent.py` `SYSTEM`, `intent.py` `PROMPT`) | An engineer in E-commerce Engineering, reviewed by a second engineer; the Director of E-commerce Engineering is accountable. | The Director asked for the code to be reviewed by his team (`docs/problem-statement.md`, `docs/requirements.md` OQ-18). A prompt change must pass the replay gate: 36 of 40, and the 10 hard messages 3 of 3 (`.github/workflows/eval.yml`, `.github/workflows/nightly.yml`). |
 | Who adds labeled conversations to the evals? | The Head of Customer Support decides the label (the right action, whether a person is needed); an engineer in E-commerce Engineering adds the entry. | `data/conversations.json` has `action` and `needs_human` per conversation. The repository does not say who labeled the first 40. `data/held_out.json` stays closed (`docs/plan.md`). |
 | Who approves a change to the return rules in Confluence? | The Head of Customer Support for the rule; the Finance and Returns Controller as well when it touches refunds or amounts. | OQ-6 (which return rules are correct) and OQ-1 (the refund threshold) in `docs/requirements.md`. A changed window also needs the same change in `returns.py` (entry 3). |
-| Who confirms the hour the carrier's file is due? | The Director of E-commerce Engineering. | `checks.FILE_EXPECTED_BY` is 03:00 UTC, "a working value" until his team confirms it (`docs/requirements.md` OQ-5; `docs/drill-notes.md`). That OQ row also names the database administrator, who owns Ledgerline; the file is the carrier's, so this table picks the Director. **Open today.** |
+| Who confirms the hour the carrier's file is due? | The Director of E-commerce Engineering. | `checks.FILE_EXPECTED_BY` is 03:00 UTC, "a working value" until the engineering team confirms it (`docs/requirements.md` OQ-5; `docs/drill-notes.md`). That OQ row also names the database administrator, who owns Ledgerline; the file is the carrier's, so this table picks the Director. **Open today.** |
 | Who reads the go-live page each morning? | A support shift lead on the morning shift, who reports to the Head of Customer Support. | `docs/brief-handover.md`: the shift leads may ask the on-call engineer to use the kill switch. The page's alert is only read when opened (gap 8). |
 | Who owns the kill switch? | The on-call engineer in E-commerce Engineering, at the request of a support shift lead or on their own reading of the page. | `docs/brief-handover.md`: the on-call engineer owns the kill switch. Switching back on: the three who signed the rollback lines (entry 1). |
 | Who owns the alerts and this runbook? | The Director of E-commerce Engineering. | The first gap above. |

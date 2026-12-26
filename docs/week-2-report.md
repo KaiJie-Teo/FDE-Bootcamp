@@ -52,7 +52,7 @@ Resolved assistant chats a week x 4 minutes for one contact with a person (`pilo
 - **Tiny samples.** 96 assistant chats, 19 of them needing a person. Read the 95 % intervals, not only the observed values: a line that holds on its observed value is not proven below its limit unless its interval is.
 - **Only order status is live.** 47 assistant-group chats on other questions went straight to a person and are not compared.
 - **The scoring rules.** Each answer is scored against the carrier's file the service had loaded. A reply that says the news is old is not a status given as fact; a negated status is not a claim; a partly shipped order whose parcels are all delivered is right only if the reply names the part-shipped status. The decisions are in `docs/plan-golive.md`.
-- **The night file hour.** 03:00 UTC for the carrier's night file is a working value until Ravi Menon's team confirms it (OQ-5 in `docs/requirements.md`).
+- **The night file hour.** 03:00 UTC for the carrier's night file is a working value until the engineering team confirms it (OQ-5 in `docs/requirements.md`).
 
 ## Where these numbers come from
 

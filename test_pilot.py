@@ -113,7 +113,7 @@ def test_wilson_interval():
 
 def test_sentences_for_a_small_fixed_case():
     store = store_with(chat("INT1"), chat("INT2", action="hand_off"), chat("INT3", intent=None))
-    store.mark("INT1", "Marco", "same")
+    store.mark("INT1", "support", "same")
     assert pilot.sentences(pilot.numbers(store, NOW)) == [
         ("Where we are: the assistant would have resolved 1 of 2 \"where is my order\" chats (50%), against the aim of 50%. "
         "1 chats without an intent are not in this count. This is an estimate: no customer reacted in shadow mode."),
@@ -134,7 +134,7 @@ def test_sentences_for_an_empty_store():
 def test_sentence_with_a_big_enough_sample_gives_the_range():
     store = store_with(*[chat(f"INT{i}") for i in range(20)])
     for i in range(20):
-        store.mark(f"INT{i}", "Marco", "same" if i < 16 else "wrong")
+        store.mark(f"INT{i}", "support", "same" if i < 16 else "wrong")
     third = pilot.sentences(pilot.numbers(store, NOW))[2]
     assert third == ("How sure: of 20 checked chats, 16 (80%) were marked the same as the agent or better; "
                      "with 95% confidence the true share is between 58% and 92%.")

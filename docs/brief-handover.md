@@ -1,7 +1,7 @@
 # Brief: the handover - a runbook and the first decision record
 
-Day 11, after the two simulated weeks. In two weeks we leave DemoStore. Ravi Menon's team takes the assistant over: their
-on-call engineer gets its alerts and owns the kill switch, and Marco Rossi's shift leads may ask them to use it. We stay
+Day 11, after the two simulated weeks. In two weeks we leave DemoStore. The engineering team takes the assistant over: their
+on-call engineer gets its alerts and owns the kill switch, and the head of support's shift leads may ask them to use it. We stay
 as backup for those two weeks only. Everything we know must live in this repository, next to the code, where they look.
 
 ## What to write

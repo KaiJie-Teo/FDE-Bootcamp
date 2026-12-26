@@ -104,7 +104,7 @@ def main(argv=()):
     traces.set_sink(traces.FakeTraces())  # the replay writes no rows into the real table
     refunds.set_systems(None, fake_drafts, snow)  # Ledgerline stays the real, read-only copy
     if kinds.UNCONFIRMED:
-        print("Note: the SKU kinds (kinds.py) are UNCONFIRMED - OQ-S3-2 is open (Marco); the replay runs on that mapping (D5).\n")
+        print("Note: the SKU kinds (kinds.py) are UNCONFIRMED - OQ-S3-2 is open (the head of support); the replay runs on that mapping (D5).\n")
     with open("data/conversations.json") as f:
         chats = json.load(f)
     with ThreadPoolExecutor(20) as pool:

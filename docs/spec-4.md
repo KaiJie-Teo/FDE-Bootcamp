@@ -1,8 +1,8 @@
 # Build 4 - policy answers, guardrails and what we keep: spec
 
-Written from the template of `docs/spec.md`: a business voice that Marco Rossi confirms, an IT voice that Ravi Menon's
+Written from the template of `docs/spec.md`: a business voice that the head of support confirms, an IT voice that the engineering
 team reviews, links from every IT line and every test to the business line it serves, and the boundaries. The rules for
-personal data come from Sofia Lindqvist, DemoStore's Data Protection Officer.
+personal data come from DemoStore's Data Protection Officer.
 
 ## 1. Business voice
 
@@ -54,7 +54,7 @@ Made while planning (`docs/plan-4.md`).
 
 | ID | Question | For |
 |---|---|---|
-| OQ-S4-1 | Cases in ServiceNow keep the chat so far, and our account cannot delete them. Who erases a customer's data there? | Sofia Lindqvist, Ravi Menon |
+| OQ-S4-1 | Cases in ServiceNow keep the chat so far, and our account cannot delete them. Who erases a customer's data there? | The data protection officer, the director of engineering |
 
 ## 5. Boundaries
 

@@ -217,5 +217,5 @@ valid dates are in `metadata`; the link is `_links.webui`; there is no version h
 6. Commits: one per phase, only when you ask.
 
 ## Open questions I cannot answer from the repo
-- OQ-S4-1 (spec, Sofia / Ravi): who erases a customer's data in ServiceNow cases. Until answered, erasure says it does not cover them.
+- OQ-S4-1 (spec, the data protection officer / the director of engineering): who erases a customer's data in ServiceNow cases. Until answered, erasure says it does not cover them.
 - Whether the Phase 1 findings change the plan (page language, `vector`, valid dates): the phase stops and asks.

@@ -1,8 +1,8 @@
 # Brief: going live - 5 % of visitors, a control group, two weeks, then 25 %
 
-Day 11. Shadow mode and the pilot page convinced Lena: the assistant goes live for one intent, "where is my order", for
+Day 11. Shadow mode and the pilot page convinced the sponsor: the assistant goes live for one intent, "where is my order", for
 5 % of the website's visitors. Everyone else is the control group: their chats go to a person in ServiceNow, as before,
-at the same time. The rollback lines below were signed by Lena, Marco and the Finance and Returns Controller before
+at the same time. The rollback lines below were signed by the sponsor, the head of support and the Finance and Returns Controller before
 the launch. We cannot wait two real weeks in this course, so simulated customers give us the traffic; the page and the
 report say so. In a real project these numbers come from live visitors.
 

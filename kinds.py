@@ -1,7 +1,7 @@
 """The product kind of a Ledgerline SKU (IT15, D1). Ledgerline has no kind column, so the kind is a mapping kept here.
 
-UNCONFIRMED: these kinds are ours, not Marco's. OQ-S3-2 (the official kind of each SKU) is open; the replay may run on
-this mapping (D5) and says so in its note. Remove this line only when Marco has answered.
+UNCONFIRMED: these kinds are ours, not the head of support's. OQ-S3-2 (the official kind of each SKU) is open; the replay may run on
+this mapping (D5) and says so in its note. Remove this line only when the head of support has answered.
 
 The list of SKUs was read from the copy of Ledgerline on 2026-10-23 with `SELECT DISTINCT SKU_CD` (read-only). The copy
 has no earbuds and no software at all, so every SKU is `other` for now. `kind` takes the SKU and nothing else: the

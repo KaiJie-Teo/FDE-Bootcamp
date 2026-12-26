@@ -35,7 +35,7 @@ undelivered parcels were "fresh", the tools gave their dates, and the assistant 
 
 ## The rule (decided with the team)
 The carrier's night file is expected by 03:00 UTC. After that, yesterday's news is old: no status or date as fact, and the reply
-offers a person. The hourly check also says the file is missing. The hour is a working value: **Ravi Menon's team confirms it (OQ-5).**
+offers a person. The hourly check also says the file is missing. The hour is a working value: **the engineering team confirms it (OQ-5).**
 `checks.FILE_EXPECTED_BY`; `docs/requirements.md` OQ-5; `docs/spec-2.md` IT13, IT14 and the decision row of 2026-10-27.
 
 ## Tests (written first, failed before the fix, pass after)
@@ -71,8 +71,8 @@ In several drill and replay chats the assistant again told the customer it had n
 reply (see `docs/plan-golive.md`, "Observed in week two"). The replay of the drill chats showed it once more (DS-20502), and so did a control chat of day 16 (DS-20444, a delivered order). Not fixed.
 
 ## Still open
-1. The hour 03:00 UTC: Ravi Menon's team confirms it (OQ-5). Until then it is a working value.
+1. The hour 03:00 UTC: the engineering team confirms it (OQ-5). Until then it is a working value.
 2. The service is still pinned to the morning of the 23rd. The drill is over; unpin or move the pin back (the sandbox's carrier files end on
    the 22nd, so any real clock after 03:00 UTC on the 23rd makes every undelivered parcel old, as intended).
-3. Phase 8 reads days 1-14: confidently wrong is 1 of 96 (1.04 % against a limit of 1 %), which does not hold. Lena decides with that number.
+3. Phase 8 reads days 1-14: confidently wrong is 1 of 96 (1.04 % against a limit of 1 %), which does not hold. The sponsor decides with that number.
 4. The assistant telling a customer it had not checked when it had.

@@ -22,7 +22,7 @@ New to the course? Start with [For learners](#for-learners) at the end of this f
 
 `python pipeline.py` reads Ledgerline and the carrier's newest file, runs the four checks and, only if all pass, loads the
 order store in one transaction. A failed check writes nothing, keeps the last good data and exits non-zero with the check's
-name on stderr. The scheduler is Ravi's team's to install; the line to give them:
+name on stderr. The scheduler is the engineering team's to install; the line to give them:
 
     0 * * * * cd /path/to/repo && python pipeline.py
 
@@ -62,7 +62,7 @@ person, anger, anything not covered, and two failed tries open a hand-off case i
     python -m pytest -s -m live test_returns_live.py
 
 This one **writes**: one draft with a `TEST-` key into the real `LL_RTN_REQ_STG` and one real task in ServiceNow, read back
-and then repeated to check that nothing new appears. It creates no hand-off case. The rows cannot be deleted by us; Ravi's
+and then repeated to check that nothing new appears. It creates no hand-off case. The rows cannot be deleted by us; the engineering
 team clears the `TEST-` rows, so run it on purpose, not by habit. Other live tests that call Claude, such as
 `python -m pytest -m live test_damaged_live.py`, write only to fakes.
 
@@ -143,7 +143,7 @@ in a log. No port is open to the internet and there is no SSH: commands go throu
 
 ## Pilot page
 
-Shadow mode answers every new live chat into `shadow_chats`; the pilot page is where Lena and Marco read the result.
+Shadow mode answers every new live chat into `shadow_chats`; the pilot page is where the sponsor and the head of support read the result.
 
 - **Address:** `/pilot` on the widget. Locally `http://localhost:5173/pilot`; on the server port 8080, reached from the server
   itself (there is no public address yet).

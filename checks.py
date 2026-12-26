@@ -10,7 +10,7 @@ import ledgerline
 
 BAND = 0.25  # a run is normal within +-25% of the median of the recent runs (edges included)
 MAX_NEWS_AGE = timedelta(hours=30)  # IT14: the pipeline's own news check; the tools use the 03:00 rule below
-FILE_EXPECTED_BY = time(3, 0)  # UTC (OQ-5, Ravi's team to confirm): the carrier's night file is due by this hour
+FILE_EXPECTED_BY = time(3, 0)  # UTC (OQ-5, the engineering team to confirm): the carrier's night file is due by this hour
 
 
 def expected_news_date(now):

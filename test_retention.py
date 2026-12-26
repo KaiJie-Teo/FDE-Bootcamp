@@ -162,8 +162,8 @@ def test_shadow_chats_follow_the_same_rule_and_take_their_marks_with_them():
     store = FakeShadowStore()
     for number, days in (("a", 89), ("b", 90), ("c", 91)):
         store.save(shadow_chat(number, days))
-        store.mark(number, "Lena", "same")
-    store.mark("c", "Marco", "worse")
+        store.mark(number, "sponsor", "same")
+    store.mark("c", "support", "worse")
     assert retention.purge_shadow(now=NOW, store=store) == 1
     assert sorted(store.rows) == ["a", "b"]
     assert sorted(m["number"] for m in store.marks()) == ["a", "b"]

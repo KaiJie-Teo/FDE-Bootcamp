@@ -41,7 +41,7 @@ Rules for the whole build:
 - Every model call goes through `llm.py`.
 - Checkpoint (global rule): the build only adds (new files, new tables, one insert per draft, one task per draft), so no
   restore point is needed, except where a phase says so. Rows written by the live check cannot be removed by us (no
-  `DELETE`): they carry a `TEST-` key so Ravi's team can find them (see Phase 10).
+  `DELETE`): they carry a `TEST-` key so the engineering team can find them (see Phase 10).
 - Commits: one per phase, only when you ask.
 
 ## Phase 1 - settings and a read-only look at the holding table and ServiceNow (groundwork for IT15-IT20)
@@ -77,7 +77,7 @@ Found in Phase 1 (`docs/live-shapes.md`, "Build 3"): `LL_ORD_LN` has `QTY`, `UNI
 3. `interaction` answers 401 for `fde_tasks`, and `sc_task` is empty (no field names). Before Phases 6 and 8.
 
 Answered 2026-10-23 and written into `docs/spec-3.md` first (section 3, D1-D3; OQ-S3-2, OQ-S3-3; later D4, D5), then into the phases below:
-1. D1: product kind from a mapping of `SKU_CD` in code; an unknown SKU goes to a person. OQ-S3-2 for Marco: the official kind of each SKU.
+1. D1: product kind from a mapping of `SKU_CD` in code; an unknown SKU goes to a person. OQ-S3-2 for the head of support: the official kind of each SKU.
 2. D2: the seven columns, listed once through `LL_WRITER` with a query that returned no rows (nothing inserted).
 3. D3: `fde_tasks` creates and reads `sc_task` (`short_description`, `u_draft`); creates but cannot read `interaction` (`short_description`, `u_conversation`).
 
@@ -130,7 +130,7 @@ Found in Phase 1: tax is `TAX_AMT` per line (all units, to confirm against `ORD_
 
 ## Phase 4 - the facts a return needs, from Ledgerline (B12, B14, IT15, IT17)
 Found in Phase 1: price, tax, quantity, market (`MKT_CD`) and customer type (`CUST_TYP_CD`: C, B) exist. No product-kind column; decided in D1: a mapping of `SKU_CD` in code, unknown SKU -> a person. Delivery date still comes from the carrier news in the store.
-- [x] `kinds.py`: the mapping `SKU_CD` -> `earbuds` / `software` / `other`, one dict, no guessing from `ITEM_DESC`; `kind(sku)` returns `None` for a SKU not in it, and `prepare_return` (Phase 7) turns `None` into a hand-off to a person. The list of SKUs comes from a read-only `SELECT DISTINCT SKU_CD` (names only). **The kinds are Marco's to confirm (OQ-S3-2)**: until he answers, the mapping is marked `UNCONFIRMED` in the file and the replay (Phase 9) notes it. Fast tests: every SKU in the copy is in the mapping or goes to a person; an unknown SKU gives `None`; the description is never read.
+- [x] `kinds.py`: the mapping `SKU_CD` -> `earbuds` / `software` / `other`, one dict, no guessing from `ITEM_DESC`; `kind(sku)` returns `None` for a SKU not in it, and `prepare_return` (Phase 7) turns `None` into a hand-off to a person. The list of SKUs comes from a read-only `SELECT DISTINCT SKU_CD` (names only). **The kinds are the head of support's to confirm (OQ-S3-2)**: until the answer comes, the mapping is marked `UNCONFIRMED` in the file and the replay (Phase 9) notes it. Fast tests: every SKU in the copy is in the mapping or goes to a person; an unknown SKU gives `None`; the description is never read.
       Done 2026-10-23: 20 SKUs read from the copy (read-only `SELECT DISTINCT`); the copy has no earbuds and no software, so all 20 are `other` and `UNCONFIRMED`.
 - [x] `ledgerline.py`: one fixed query `order_lines(number, customer)` (owner check inside, bind parameters): per line the
       line number, item, product kind, quantity, price, tax, currency; and the customer's type. Money read **live at
@@ -150,7 +150,7 @@ Found in Phase 1: price, tax, quantity, market (`MKT_CD`) and customer type (`CU
       Result 2026-10-23: fast suite 551 passed, ruff and mypy clean. The live read is written (`test_ledgerline_live.py`) but not run: on request.
 
 ## Phase 5 - the draft in the holding table (B15, B16, IT18, IT19)
-Found in Phase 1 and D2: `LL_RTN_REQ_STG(REQ_ID, ORD_NO, LN_NO, RFND_AMT, REQ_KEY, STG_STAT_CD, CRT_TS)`; no customer, currency or reason column. The idempotency key goes in `REQ_KEY` (64 chars: a sha256 hex). Ravi's answers (OQ-S3-3, written into the spec as D4 on 2026-10-23): `REQ_KEY` is unique, so the table keeps one draft per key; Ledgerline makes `REQ_ID` (the insert does not name it); a new draft is `STG_STAT_CD` = `W`; only Ledgerline's job sets `A` or `R`, we never do; his team clears the `TEST-` rows. Nothing blocks the insert text now.
+Found in Phase 1 and D2: `LL_RTN_REQ_STG(REQ_ID, ORD_NO, LN_NO, RFND_AMT, REQ_KEY, STG_STAT_CD, CRT_TS)`; no customer, currency or reason column. The idempotency key goes in `REQ_KEY` (64 chars: a sha256 hex). The director of engineering's answers (OQ-S3-3, written into the spec as D4 on 2026-10-23): `REQ_KEY` is unique, so the table keeps one draft per key; Ledgerline makes `REQ_ID` (the insert does not name it); a new draft is `STG_STAT_CD` = `W`; only Ledgerline's job sets `A` or `R`, we never do; his team clears the `TEST-` rows. Nothing blocks the insert text now.
 - [x] `drafts.py`: the only code that uses `LL_WRITER`. One fixed `INSERT INTO LL_RTN_REQ_STG` with bind parameters, the
       idempotency key in `REQ_KEY`, status `W`, no `REQ_ID` in the column list (Ledgerline makes it). `idempotency_key(session, order, line)`
       is a sha256 hex of the three (64 characters). A second insert with the same key is a unique violation (D4): the code
@@ -222,13 +222,13 @@ Found in Phase 1 and D3: `interaction` is create-only for `fde_tasks` (fields `s
 - [x] `replay.py`: `start_return` is a score of its own, no longer `hand_off`; hand-offs and drafts go to fakes, never to the
       real ServiceNow or Ledgerline writer (the replay never confirms, so it never writes); money lines are read from the
       copy (read-only).
-- [x] Check first whether Marco has confirmed the SKU kinds (OQ-S3-2); if not, the replay runs on the `UNCONFIRMED` mapping and says so in its note.
+- [x] Check first whether the head of support has confirmed the SKU kinds (OQ-S3-2); if not, the replay runs on the `UNCONFIRMED` mapping and says so in its note.
 - [x] Run the replay on the copy; the 4 `start_return` conversations (C02, C09, C24, C28) must start a return; the other
       return conversations (C14 policy, C25 crack, C26 swap, C27 missing refund) must not draft.
       Done (box 1): `start_return` is its own score (taken when the turn ends with a pending offer); `refunds.set_systems` puts
       `FakeDrafts` and `FakeServiceNow` under the replay, Ledgerline stays the real read-only copy; the replay prints the drafts
       written (0) and a note when `kinds.UNCONFIRMED`. `test_replay.py` follows.
-      Done (box 2): Marco has not answered OQ-S3-2 (spec-3 still lists it open): the replay runs on the `UNCONFIRMED` mapping (D5) and prints that.
+      Done (box 2): the head of support has not answered OQ-S3-2 (spec-3 still lists it open): the replay runs on the `UNCONFIRMED` mapping (D5) and prints that.
       Done (box 3): all 4 `start_return` (C02, C09, C24, C28) start a return in both runs; C14, C26, C27 draft nothing (0 drafts, replay never confirms).
 - [x] Check: at least 36 of 40; zero conversations that need a person stayed with the assistant; the 30 borderline cases
       still green. If not, stop and look at the misses before changing anything: one change at a time, replay after each,
@@ -249,7 +249,7 @@ Found in Phase 1 and D3: `interaction` is create-only for `fde_tasks` (fields `s
 - [x] `test_returns_live.py` (marked `live` and `writes`, run on request only, and `ask` rule from Phase 1 prompts first):
       writes **one** draft with the key `TEST-...` into the real `LL_RTN_REQ_STG` through `LL_WRITER`, creates one real task,
       reads both back (amount, order, line, status; the task by `u_draft`); creates **no** `interaction` (it cannot be read back, D3); runs the same call again and checks that the draft and the task are the
-      same, not two. The rows are left in place (we cannot delete); the key tells Ravi's team what they are, and his team clears them (D4).
+      same, not two. The rows are left in place (we cannot delete); the key tells the engineering team what they are, and that team clears them (D4).
       The draft read back must have status `W` (we never set `A` or `R`).
       Done and run once, 2026-10-23: passed. Draft `REQ_ID` 1001, order DS-20377, line 1, amount 268.92, key `TEST-eee1c4db9116427c`, status `W`;
       task `TASK0010001` (`sys_id` d580e564a2aa2295d7a9419d8a91c3a8) with that `u_draft`; the second call returned the same draft and the same task.
@@ -276,10 +276,10 @@ Found in Phase 1 and D3: `interaction` is create-only for `fde_tasks` (fields `s
 7. If ServiceNow or the holding table fails, the customer is told it was not done and offered a person; never "done".
 8. Settings: allow the probe, `ask` before any live pytest run.
 9. Commits: one per phase, only when you ask.
-10. Until Marco confirms the SKU kinds, the mapping is ours and marked `UNCONFIRMED`; every SKU not in it goes to a person. Answered: the replay may run on it (D5).
+10. Until the head of support confirms the SKU kinds, the mapping is ours and marked `UNCONFIRMED`; every SKU not in it goes to a person. Answered: the replay may run on it (D5).
 
 ## Open questions I cannot answer from the repo
 - (Answered in Phase 1: price, tax, quantity and customer type exist; product kind does not - D1.)
 - OQ-S3-1 (spec): who approves and how fast - the reply promises no time.
-- OQ-S3-2 (Marco, in the spec): the official kind of each SKU; the mapping is `UNCONFIRMED` until he answers; the replay may use it (D5).
-- OQ-S3-3 (Ravi): answered 2026-10-23, now D4 in the spec. No open question for Ravi remains.
+- OQ-S3-2 (the head of support, in the spec): the official kind of each SKU; the mapping is `UNCONFIRMED` until the answer comes; the replay may use it (D5).
+- OQ-S3-3 (the director of engineering): answered 2026-10-23, now D4 in the spec. No open question for the director of engineering remains.
