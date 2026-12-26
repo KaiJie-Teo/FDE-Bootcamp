@@ -56,8 +56,8 @@ In course order. Each lab practises the code of one lecture; the last column nam
 | --- | --- | --- |
 | `lab_check_the_draft` | Claude Code Turns Our Notes into Two Documents | `checker.py` in the lab folder (plain Python, no simulator) |
 | `lab_first_run` | Foundations: Your First Run, One Question Asked Twice | `helpers.py` in the lab folder |
-| `lab_first_call` | First Call: the Adapter llm.py from Scratch, One Function for Every Call | `llm.py`, `try_ask.py` |
-| `lab_structured_output` | Structured Output: a Customer Message Becomes Intent JSON with a Schema | `intent.py`, `llm.py` |
+| `lab_first_call` | Foundations: Your First Call, One Function for Every Call to Claude | `llm.py`, `try_ask.py` |
+| `lab_structured_output` | Foundations: Structured Output, a Message Becomes Intent JSON | `intent.py`, `llm.py` |
 | `lab_ground_truth` | Exploring the Ground Truth: 40 Conversations the Support Team Labeled | `explore.py` |
 | `lab_compare_models` | Haiku vs Sonnet vs Opus on 40 Conversations: Accuracy, Cost, Latency, 3 Runs | `compare.py` |
 | `lab_agent_loop` | An Agent Loop from Scratch: Two Tools and a Guardrail in Code | `tools.py`, `agent.py` |
@@ -66,27 +66,27 @@ In course order. Each lab practises the code of one lecture; the last column nam
 | `lab_middleware` | A Middleware API over Oracle with FastAPI: an Order Only for Its Owner | `middleware.py` |
 | `lab_pull_chats` | Pulling 2,000 Old Chats from ServiceNow: Pagination, Retries, No Duplicates | `pull_chats.py` |
 | `lab_carrier_feed` | Ingesting the Carrier Feed and Catching a Broken File Before It Lands | `ingest_feed.py` |
-| `lab_clean_chats` | Cleaning 2,000 Chats with pandas: Masked Data, a Quality Report, an Intent List | `clean_chats.py`, `send/read_batch.py` |
-| `lab_verified_session` | Verified Sessions in Code: Tools Stay Locked Until the Customer Is Checked | `verify.py`, `app.py` |
+| `lab_clean_chats` | What Do Customers Ask Most? 2,100 Chats Labeled in One Haiku Batch | `clean_chats.py`, `send/read_batch.py` |
+| `lab_verified_session` | The One-Time Code: Only the Customer Opens the Lock | `verify.py`, `app.py` |
 | `lab_contract_price` | A Contract Price Only for the Right Role: a Buyer Check and a Leaking Cache | `prices.py` |
 | `lab_returns_prompt` | Return Eligibility in the Prompt: 30 Borderline Cases over 3 Runs | `returns_prompt.py` |
 | `lab_returns_rule` | The Return Rule in Code: Tests on the Edges, and the Model Only Explains | `returns.py`, `test_returns.py` |
 | `lab_missing_cent` | The Missing Cent in a Partial Refund: $10 of Tax, a Failing Test, the Fix | `refund_split.py` |
-| `lab_return_request` | The Return Request: a Staging Table, an Approval Task and an Event Queue | `staging.py`, `approvals.py`, `worker.py` |
+| `lab_return_request` | The Decision Comes Back: Polling and an Event Queue | `staging.py`, `approvals.py`, `worker.py` |
 | `lab_idempotency` | Through the Middleware Without a Second Refund: a Timeout, a Retry, a Key | `middleware.py`, `submit_return.py` |
 | `lab_traces` | See What the AI Did, a Trace of Every Call: Prompt, Answer, Tokens, Cost, Time | `traces.py` |
 | `lab_one_door` | One Door for Every Call: the Agent Loop Through the Adapter, a Trace per Chat | `llm.py`, `agent.py` |
-| `lab_score_pilot` | Scoring the Pilot over 3 Runs: Right Action, Handoffs, Confident-Wrong, Cost | `score.py` |
-| `lab_missed_handoffs` | The Missed Handoffs: a Debugger on Each One, a Wider Rule, the Held-Out 20 | `intent.py` |
-| `lab_simulated_customers` | Simulated Customers over 3 Runs: Profiles, Outcomes in the Database | `profiles.py`, `simulate.py` |
+| `lab_score_pilot` | Scoring Our Assistant over 3 Runs: Right Action, Handoffs, Confident-Wrong, Cost | `score.py` |
+| `lab_missed_handoffs` | The Missed Handoffs: a Test Print on Each One, a Wider Rule, the Held-Out 20 | `intent.py` |
+| `lab_simulated_customers` | Simulated Customers: One Whole Chat, Turn by Turn | `profiles.py`, `simulate.py` |
 | `lab_hard_customers` | Difficult Customers: Green on Polite Profiles, Then Fifteen Hard Ones | `simulate.py` |
-| `lab_policy_search` | Policy Answers with Sources: the Return Window Changed Yesterday | `index_policies.py`, `search.py` |
+| `lab_policy_search` | Search the Policy Pages: Filter by Market and Date | `index_policies.py`, `search.py` |
 | `lab_grounded_answer` | The Answer with Its Link: Pieces In, Numbers Out, Price from the Catalog | `answer.py` |
 | `lab_fresh_index` | The Return Window Changed Yesterday: a Freshness Test and a New Index | `test_index.py` |
 | `lab_attachment` | A Return with an Attachment: the Invoice Must Match the Order | `attachment.py`, `check_attachment.py` |
 | `lab_attachment_currency` | The Currency the Check Missed: Thirty Files Scored, a Debugger, a Two-Line Fix | `score_attachments.py` |
 | `lab_production_adapter` | The Adapter for Production: Timeouts, Retries, Settings, a Way Out When Down | `llm.py` |
-| `lab_no_answer` | When Claude Does Not Answer: a Clear Error, Then a Person Takes Over | `llm.py`, `app.py` |
+| `lab_no_answer` | When Claude Does Not Answer: One Clear Error and a Clear Message | `llm.py`, `app.py` |
 | `lab_local_model` | The Same Conversations on a Local Model in Ollama: Accuracy, Cost, Speed | `compare_local.py` |
 | `lab_pilot_metrics` | Pilot Metrics from Traces: Outcomes, Handoff Reasons, Refunds, Cost in SQL Views | `metrics.sql`, `metrics.py` |
 | `lab_handoff_reasons` | Why Chats Go to a Person, and What a Resolved Chat Costs | `metrics.sql` |
