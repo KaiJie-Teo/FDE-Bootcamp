@@ -222,8 +222,12 @@ one). Say yes, then add your fork to the secret's repository access too, so new 
     pip install -r requirements.txt -r sandbox/requirements.txt
     (cd widget && npm ci)
     cp .env.example .env && cp sandbox/.env.example sandbox/.env      # then put your key into both
-    docker compose -f sandbox/systems/compose.yaml up -d
+    docker compose -f sandbox/systems/compose.yaml up -d ledgerline mail ourdb servicenow atlas confluence
+    DOCKER_DEFAULT_PLATFORM=linux/amd64 docker compose -f sandbox/systems/compose.yaml up -d carrier
     python doctor.py
+
+The carrier's SFTP image is published for amd64 only, so it starts under emulation on Apple Silicon. Starting it on its own
+keeps that emulation off the other systems.
 
 To stop DemoStore's systems when you finish a session:
 
