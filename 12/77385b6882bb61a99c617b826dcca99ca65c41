@@ -1,0 +1,26 @@
+test_llm.py
+  s_d6c3c806a63955::t_750eb2c368e63e 1-65
+doctor.py
+  s_d6c3c806a63955::t_6827334a89a942 146-149
+  s_d6c3c806a63955::t_15172256171462 123-138
+  s_d6c3c806a63955::t_548d2202114b3b 9,15
+llm.py
+  s_d6c3c806a63955::t_3e4a3539229d5d 12-13
+  s_d6c3c806a63955::t_93b9ae180f8eaa 1,3,11,14-15,29-41,45,47-49,62,65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1277385b6882bb61a99c617b826dcca99ca65c41",
+  "prompts": {},
+  "sessions": {
+    "s_d6c3c806a63955": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e70f778b-de0d-4e69-bb0f-8e0125e446ef",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Kaijie Teo <kaijie.teo@foodpanda.com>"
+    }
+  }
+}
