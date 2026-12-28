@@ -6,11 +6,13 @@
 Settings come from the environment first, then from .env (the product) and sandbox/.env (the labs).
 """
 import importlib
+import json
 import os
 import shutil
 import socket
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -118,6 +120,22 @@ def systems(s):
         f"in use now: {busy} (fine if it is your own chat service)" if busy else "free")
 
 
+def local_model(base, model):
+    """A local server (Ollama) stands in for Claude: check it answers and has the model, with no call."""
+    try:
+        with urllib.request.urlopen(base.rstrip("/") + "/api/tags", timeout=5) as resp:
+            names = {m["name"] for m in json.load(resp)["models"]}
+    except Exception as e:  # noqa: BLE001
+        say(BAD, "local model server", f"{type(e).__name__} at {base}: is Ollama running?")
+        return
+    if not model:
+        say(BAD, "LLM_MODEL", "not set: add the local model name, e.g. LLM_MODEL=gemma4:12b")
+    elif model in names or f"{model}:latest" in names:
+        say(OK, "local model", f"{model} is available at {base}")
+    else:
+        say(BAD, "local model", f"{model} is not pulled: run ollama pull {model}")
+
+
 def key(s, call):
     print("\nYour Claude API key")
     value = s.get("ANTHROPIC_API_KEY", "")
@@ -125,6 +143,10 @@ def key(s, call):
         say(BAD, "ANTHROPIC_API_KEY", "not set: a Codespaces secret, or the line in .env (never commit .env)")
         return
     say(OK, "ANTHROPIC_API_KEY", "set")
+    base = s.get("ANTHROPIC_BASE_URL", "")
+    if base and "anthropic.com" not in base:
+        local_model(base, s.get("LLM_MODEL", ""))
+        return
     if not call:
         return
     try:
