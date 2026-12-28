@@ -1,0 +1,20 @@
+README.md
+  s_d6c3c806a63955::t_ba803edd2471fb 225-226,229-230
+  s_d6c3c806a63955::t_7131c583e855e8 231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "60f518bcd77dabe93e15ab99b7306307f32cff17",
+  "prompts": {},
+  "sessions": {
+    "s_d6c3c806a63955": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e70f778b-de0d-4e69-bb0f-8e0125e446ef",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Kaijie Teo <kaijie.teo@foodpanda.com>"
+    }
+  }
+}
