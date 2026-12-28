@@ -217,12 +217,19 @@ one). Say yes, then add your fork to the secret's repository access too, so new 
 
 **Path B - your own computer.** You need Python 3.12 or newer, Node 22, Docker and git. Then:
 
-    python -m venv .venv && . .venv/bin/activate
+    cd FDE-Bootcamp
+    python3 -m venv .venv && source .venv/bin/activate
     pip install -r requirements.txt -r sandbox/requirements.txt
     (cd widget && npm ci)
     cp .env.example .env && cp sandbox/.env.example sandbox/.env      # then put your key into both
     docker compose -f sandbox/systems/compose.yaml up -d
     python doctor.py
+
+To stop DemoStore's systems when you finish a session:
+
+    docker compose -f sandbox/systems/compose.yaml down
+
+`down` removes the systems' containers, and their database data with them: the next `up` starts from the first-run state. The compose file keeps no named volumes, so `-v` changes nothing.
 
 In both paths, set a monthly spend limit for your API key in the Claude Console before the first lab.
 
